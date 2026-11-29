@@ -1,115 +1,71 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<TargetFramework>net6.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>disable</Nullable>
-		<RootNamespace>mszguns</RootNamespace>
-		<LangVersion>default</LangVersion>
-		<IsPackable>false</IsPackable>
-		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.0.0</FileVersion>
-		<NeutralLanguage>en-US</NeutralLanguage>
-		<AssemblyName>mszguns</AssemblyName>
-		<LangVersion>latest</LangVersion>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>mszguns</RootNamespace>
+    <AssemblyName>mszguns</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+  </PropertyGroup>
 
-	<PropertyGroup>
-		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-	</PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="blender\**;dependencies\**;guns\**" />
+    <EmbeddedResource Remove="blender\**;dependencies\**;guns\**" />
+    <None Remove="blender\**;dependencies\**;guns\**" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
+  </ItemGroup>
 
-	<ItemGroup>
-	  <EmbeddedResource Remove="blender\**" />
-	  <EmbeddedResource Remove="dependencies\**" />
-	  <EmbeddedResource Remove="guns\**" />
-	  <None Remove="blender\**" />
-	  <None Remove="dependencies\**" />
-	  <None Remove="guns\**" />
-	</ItemGroup>
+  <ItemGroup>
+    <Reference Include="
+      Assembly-CSharp;
+      DOTween;
+      UnityEngine;
+      UnityEngine.AudioModule;
+      UnityEngine.CoreModule;
+      UnityEngine.ImageConversionModule;
+      UnityEngine.InputLegacyModule;
+      UnityEngine.PhysicsModule">
+      <HintPath>$(GameAssembliesPath)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="
+      InventoryFramework;
+      MelonLoader;
+      Multiside.shared">
+      <HintPath>dependencies\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="
+      VoidLib2;
+      Newtonsoft.Json;
+      NAudio;
+      NAudio.Core;
+      NAudio.Wasapi;
+      NAudio.WinMM;
+      VGltf;
+      VJson">
+      <HintPath>dependencies\%(Identity).dll</HintPath>
+    </Reference>
+    <RuntimeLibrary Include="
+      dependencies\VoidLib2.dll;
+      dependencies\Newtonsoft.Json.dll;
+      dependencies\NAudio.dll;
+      dependencies\NAudio.Core.dll;
+      dependencies\NAudio.Wasapi.dll;
+      dependencies\NAudio.WinMM.dll;
+      dependencies\VGltf.dll;
+      dependencies\VJson.dll" />
+    <GunAsset Include="guns\**\*" />
+  </ItemGroup>
 
-	<ItemGroup>
-		<Compile Include="AudioImporter.cs" />
-		<Compile Include="Core.cs" />
-		<Compile Include="Extensions.cs" />
-		<Compile Include="GltfHelpers.cs" />
-		<Compile Include="Grip.cs" />
-		<Compile Include="Gun.cs" />
-		<Compile Include="GunLoader.cs" />
-		<Compile Include="GunNetworking.cs" />
-		<Compile Include="ShotEffect.cs" />
-		<Content Include="Directory.Build.props" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <PackageReference Include="VGltf" Version="0.2.25" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Reference Include="Assembly-CSharp">
-	    <HintPath>dependencies\Assembly-CSharp.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2CppDOTween">
-	    <HintPath>dependencies\Il2CppDOTween.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2CppInterop.Common">
-	    <HintPath>dependencies\Il2CppInterop.Common.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2CppInterop.Runtime">
-	    <HintPath>dependencies\Il2CppInterop.Runtime.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Il2Cppmscorlib">
-	    <HintPath>dependencies\Il2Cppmscorlib.dll</HintPath>
-	  </Reference>
-	  <Reference Include="InventoryFramework">
-	    <HintPath>dependencies\InventoryFramework.dll</HintPath>
-	  </Reference>
-	  <Reference Include="MelonLoader">
-	    <HintPath>dependencies\MelonLoader.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Multiside.shared">
-	    <HintPath>dependencies\Multiside.shared.dll</HintPath>
-	  </Reference>
-	  <Reference Include="NAudio">
-	    <HintPath>dependencies\NAudio.dll</HintPath>
-	  </Reference>
-	  <Reference Include="NAudio.Asio">
-	    <HintPath>dependencies\NAudio.Asio.dll</HintPath>
-	  </Reference>
-	  <Reference Include="NAudio.Core">
-	    <HintPath>dependencies\NAudio.Core.dll</HintPath>
-	  </Reference>
-	  <Reference Include="NAudio.Wasapi">
-	    <HintPath>dependencies\NAudio.Wasapi.dll</HintPath>
-	  </Reference>
-	  <Reference Include="NAudio.WinMM">
-	    <HintPath>dependencies\NAudio.WinMM.dll</HintPath>
-	  </Reference>
-	  <Reference Include="Newtonsoft.Json">
-	    <HintPath>dependencies\Newtonsoft.Json.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine">
-	    <HintPath>dependencies\UnityEngine.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.AudioModule">
-	    <HintPath>dependencies\UnityEngine.AudioModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.CoreModule">
-	    <HintPath>dependencies\UnityEngine.CoreModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.ImageConversionModule">
-	    <HintPath>dependencies\UnityEngine.ImageConversionModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.InputLegacyModule">
-	    <HintPath>dependencies\UnityEngine.InputLegacyModule.dll</HintPath>
-	  </Reference>
-	  <Reference Include="UnityEngine.PhysicsModule">
-	    <HintPath>dependencies\UnityEngine.PhysicsModule.dll</HintPath>
-	  </Reference>
-	</ItemGroup>
-	
-	<!--<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="COPY &quot;$(TargetPath)&quot; &quot;$(GamePath)/Mods&quot;" />
-	</Target>-->
+  <Target Name="DeployOutput" AfterTargets="Build" Condition="'$(DeployOnBuild)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePath)\Mods" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(RuntimeLibrary)" DestinationFolder="$(GamePath)\UserLibs" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(GunAsset)" DestinationFiles="@(GunAsset->'$(GamePath)\Mods\mszguns\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

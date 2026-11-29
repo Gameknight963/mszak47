@@ -1,5 +1,7 @@
 <Project>
   <PropertyGroup>
-    <GamePath>C:\Users\sebis\projects\launcherdotnet\bin\Debug\net10.0-windows\games\adding bhop to msz_c88722bf-25f5-4e81-924a-5f62d9d41032</GamePath>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Users\sebis\projects\launcherdotnet\launcherdotnet\bin\Debug\net10.0-windows\games\latest_ae98e5f0-6d64-465b-ba5a-3ab7ec1fd178</GamePath>
+    <GameAssembliesPath Condition="'$(GameAssembliesPath)' == ''">$(MSBuildThisFileDirectory)dependencies</GameAssembliesPath>
+    <DeployOnBuild Condition="'$(DeployOnBuild)' == ''">false</DeployOnBuild>
   </PropertyGroup>
 </Project>

@@ -1,6 +1,5 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using UnityEngine;
-using VGltf;
 
 namespace mszguns
 {
@@ -34,15 +33,7 @@ namespace mszguns
 
         public static GameObject LoadGun(string path)
         {
-            GltfContainer container;
-            using (FileStream fs = new(path, FileMode.Open))
-                container = GltfContainer.FromGlb(fs);
-
-            GameObject root = new("Gun");
-
-            if (container.Gltf.Scene != null)
-                foreach (int nodeIndex in container.Gltf.Scenes[container.Gltf.Scene.Value].Nodes)
-                    GltfHelpers.BuildNode(container, nodeIndex, root.transform);
+            GameObject root = VoidLib2.GltfImporter.LoadGlb(path, "Gun");
 
             root.transform.localScale = Vector3.one * 0.075f;
             return root;

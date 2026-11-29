@@ -1,5 +1,4 @@
-﻿using Il2Cpp;
-using Il2CppDG.Tweening;
+using DG.Tweening;
 using InventoryFramework;
 using MelonLoader;
 using MelonLoader.Utils;
@@ -29,7 +28,6 @@ namespace mszguns
         GameObject? activeGunObject;
         AudioSource? activeSource;
 
-        SettingsManager? settingsManager;
         public static Texture2D? BulletHoleTexture { get; private set; }
 
         float fireTimer = 0f;
@@ -52,11 +50,6 @@ namespace mszguns
             BulletHoleTexture.hideFlags = HideFlags.DontUnloadUnusedAsset;
 
             GunNetworking.Init(ModResources, guns, LoggerInstance);
-        }
-
-        public override void OnLateInitializeMelon()
-        {
-            settingsManager = Il2Cpp.Void.instance.settings;
         }
 
         public override void OnSceneWasLoaded(int buildIndex, string sceneName)
@@ -112,7 +105,7 @@ namespace mszguns
                 activeGunObject.transform.DOLocalMove(activeGun.NormalPosition.ToVector3(), activeGun.AdsSpeed)
                     .SetEase(Ease.OutQuad)
                     .SetId(MoveTweenId);
-                Camera.main.DOFieldOfView(settingsManager!.fov, activeGun.AdsSpeed)
+                Camera.main.DOFieldOfView(VoidLib2.Settings.FOV, activeGun.AdsSpeed)
                     .SetEase(Ease.OutQuad)
                     .SetId(MoveTweenId);
             }
@@ -190,7 +183,7 @@ namespace mszguns
                 activeGun = null;
                 activeGunObject = null;
                 activeSource = null;
-                Camera.main.fieldOfView = settingsManager!.fov;
+                Camera.main.fieldOfView = VoidLib2.Settings.FOV;
                 GunNetworking.Instance?.SendEquip(null);
                 return;
             }
