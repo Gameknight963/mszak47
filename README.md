@@ -30,6 +30,8 @@ Clone this repo and build the project (all the referenced assemblies are contain
 
 Get the following dependencies and put them in `UserLibs`:
 
+- VoidLib2.dll
+
 - NAudio.Core.dll
 
 - NAudio.dll

@@ -1,0 +1,67 @@
+{
+  "name": "mszguns",
+  "namespace": "gameknight963",
+  "community": "miside-zero",
+  "website": "https://github.com/Gameknight963/mszak47",
+  "description": "Adds guns to the game using a modular system that makes adding your own easy",
+  "projects": [
+    "mszguns.csproj"
+  ],
+  "versionSource": "Core.cs",
+  "versionPattern": "MelonInfo\\([^,]+,\\s*\"[^\"]+\",\\s*\"(\\d+\\.\\d+\\.\\d+)\"",
+  "readme": "packaging/README.md",
+  "dependencies": [
+    "LavaGang-MelonLoader-0.7.3",
+    "gameknight963-InventoryFramework-2.0.0",
+    "gameknight963-VoidLib2-2.4.0"
+  ],
+  "files": [
+    {
+      "source": "bin/Release/net472/mszguns.dll",
+      "destination": "Mods/mszguns.dll"
+    },
+    {
+      "source": "guns",
+      "destination": "Mods/mszguns",
+      "extensions": [
+        ".png",
+        ".json",
+        ".glb",
+        ".wav",
+        ".mp3"
+      ]
+    },
+    {
+      "source": "CREDITS.txt",
+      "destination": "CREDITS.txt"
+    },
+    {
+      "source": "dependencies/Newtonsoft.Json.dll",
+      "destination": "UserLibs/Newtonsoft.Json.dll"
+    },
+    {
+      "source": "dependencies/NAudio.dll",
+      "destination": "UserLibs/NAudio.dll"
+    },
+    {
+      "source": "dependencies/NAudio.Core.dll",
+      "destination": "UserLibs/NAudio.Core.dll"
+    },
+    {
+      "source": "dependencies/NAudio.Wasapi.dll",
+      "destination": "UserLibs/NAudio.Wasapi.dll"
+    },
+    {
+      "source": "dependencies/NAudio.WinMM.dll",
+      "destination": "UserLibs/NAudio.WinMM.dll"
+    },
+    {
+      "source": "dependencies/VGltf.dll",
+      "destination": "UserLibs/VGltf.dll"
+    },
+    {
+      "source": "dependencies/VJson.dll",
+      "destination": "UserLibs/VJson.dll"
+    }
+  ]
+}
