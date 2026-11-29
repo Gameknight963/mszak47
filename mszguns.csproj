@@ -42,30 +42,15 @@
     </Reference>
     <Reference Include="
       VoidLib2;
-      Newtonsoft.Json;
-      NAudio;
-      NAudio.Core;
-      NAudio.Wasapi;
-      NAudio.WinMM;
-      VGltf;
-      VJson">
+      Newtonsoft.Json">
       <HintPath>dependencies\%(Identity).dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <RuntimeLibrary Include="
-      dependencies\VoidLib2.dll;
-      dependencies\Newtonsoft.Json.dll;
-      dependencies\NAudio.dll;
-      dependencies\NAudio.Core.dll;
-      dependencies\NAudio.Wasapi.dll;
-      dependencies\NAudio.WinMM.dll;
-      dependencies\VGltf.dll;
-      dependencies\VJson.dll" />
     <GunAsset Include="guns\**\*" />
   </ItemGroup>
 
   <Target Name="DeployOutput" AfterTargets="Build" Condition="'$(DeployOnBuild)' == 'true'">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePath)\Mods" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="@(RuntimeLibrary)" DestinationFolder="$(GamePath)\UserLibs" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(GunAsset)" DestinationFiles="@(GunAsset->'$(GamePath)\Mods\mszguns\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 </Project>

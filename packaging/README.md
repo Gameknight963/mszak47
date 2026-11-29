@@ -23,7 +23,7 @@ Currently comes with these three guns:
 
 Install the latest release manually or using a tool like thunderstore mod manager.
 
-Requires InventoryFramework and VoidLib2. For manual installation, copy the contents of the package's `Mods` and `UserLibs` folders into the matching game folders, and install those dependencies too.
+Requires InventoryFramework and VoidLib2. For manual installation, copy the contents of the package's `Mods` folder into the game's `Mods` folder, and install those dependencies too.
 
 ---
 

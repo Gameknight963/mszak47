@@ -96,3 +96,11 @@ Write-Output 'PASS: dry run never calls tcli'
 $env:TCLI_AUTH_TOKEN = $null
 Expect-Failure 'missing token rejected' { & $releaseScript -Mode Publish -Tag $tag -AssetDirectory $assetArg } 'Missing TCLI_AUTH_TOKEN'
 $env:GH_TOKEN = $null
+
+$report = Get-Content "$repo/artifacts/packages/package-report.json" -Raw | ConvertFrom-Json
+$managedFiles = @($report.files | Where-Object { $_.path.EndsWith('.dll') })
+if ($managedFiles.Count -ne 1 -or $managedFiles[0].path -ne 'Mods/mszguns.dll') {
+ throw 'mszguns must distribute only its own DLL; libraries come from dependencies and MelonLoader'
+}
+if ('gameknight963-VoidLib2-2.4.0' -notin $config.dependencies) { throw 'Missing VoidLib2 dependency' }
+Write-Output 'PASS: mszguns distributes no dependency DLLs'

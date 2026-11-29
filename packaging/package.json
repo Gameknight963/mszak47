@@ -34,34 +34,6 @@
     {
       "source": "CREDITS.txt",
       "destination": "CREDITS.txt"
-    },
-    {
-      "source": "dependencies/Newtonsoft.Json.dll",
-      "destination": "UserLibs/Newtonsoft.Json.dll"
-    },
-    {
-      "source": "dependencies/NAudio.dll",
-      "destination": "UserLibs/NAudio.dll"
-    },
-    {
-      "source": "dependencies/NAudio.Core.dll",
-      "destination": "UserLibs/NAudio.Core.dll"
-    },
-    {
-      "source": "dependencies/NAudio.Wasapi.dll",
-      "destination": "UserLibs/NAudio.Wasapi.dll"
-    },
-    {
-      "source": "dependencies/NAudio.WinMM.dll",
-      "destination": "UserLibs/NAudio.WinMM.dll"
-    },
-    {
-      "source": "dependencies/VGltf.dll",
-      "destination": "UserLibs/VGltf.dll"
-    },
-    {
-      "source": "dependencies/VJson.dll",
-      "destination": "UserLibs/VJson.dll"
     }
   ]
 }
