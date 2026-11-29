@@ -12,7 +12,7 @@
   "readme": "packaging/README.md",
   "dependencies": [
     "LavaGang-MelonLoader-0.7.3",
-    "gameknight963-InventoryFramework-2.0.0",
+    "gameknight963-InventoryFramework-2.0.1",
     "gameknight963-VoidLib2-2.4.0"
   ],
   "files": [
