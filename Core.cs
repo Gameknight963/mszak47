@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(mszguns.Core), "Miside Zero AK47", "2.0.0", "gameknight963")]
+[assembly: MelonInfo(typeof(mszguns.Core), "Miside Zero AK47", "2.1.0", "gameknight963")]
 [assembly: MelonOptionalDependencies("Multiside.shared")]
 
 namespace mszguns
